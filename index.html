@@ -3,27 +3,124 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tender Decoder</title>
+  <meta name="description" content="A practical worksheet to help smaller suppliers organise notes about public-sector tender requirements.">
+  <title>Tender Decoder — Review a requirement</title>
   <style>
-    body{margin:0;background:#f5f7f3;color:#182b25;font:17px/1.6 system-ui,sans-serif}
-    header,footer{padding:18px max(22px,calc((100% - 900px)/2));background:white}
-    header{border-bottom:1px solid #dce5de;font-weight:800}
-    main{max-width:900px;margin:42px auto;padding:0 22px}
-    .hero{padding:48px max(22px,calc((100% - 900px)/2));background:#eaf4ed}
-    h1{max-width:760px;margin:8px 0;font-size:clamp(2.4rem,7vw,4rem);line-height:1.08;letter-spacing:-.05em}
-    h2{line-height:1.2}
-    .muted{color:#5c6d65}
-    .card{margin:18px 0;padding:24px;border:1px solid #dce5de;border-radius:14px;background:white}
-    label{display:block;margin:16px 0 6px;font-weight:700}
-    textarea,input{box-sizing:border-box;width:100%;padding:12px;border:1px solid #bccbc0;border-radius:8px;font:inherit}
-    textarea{min-height:150px}
-    button{margin:14px 8px 0 0;padding:11px 15px;border:0;border-radius:8px;background:#17654c;color:white;font:inherit;font-weight:700;cursor:pointer}
-    button.secondary{border:1px solid #bccbc0;background:white;color:#182b25}
-    .answer{padding:15px;border-left:4px solid #17654c;background:#f0f7f2;white-space:pre-wrap;overflow-wrap:anywhere}
-    .tag{display:inline-block;margin:4px;padding:4px 10px;border-radius:20px;background:#eaf4ed;color:#104b39;font-size:.9rem}
-    a{color:#104b39}
-    footer{border-top:1px solid #dce5de;color:#5c6d65;font-size:.9rem}
-    [hidden]{display:none!important}
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #182b25;
+      background: #f5f7f3;
+      font: 17px/1.6 system-ui, sans-serif;
+    }
+    header, footer {
+      padding: 18px max(22px, calc((100% - 900px) / 2));
+      background: #fff;
+    }
+    header {
+      border-bottom: 1px solid #dce5de;
+      font-weight: 800;
+    }
+    .hero {
+      padding: 48px max(22px, calc((100% - 900px) / 2));
+      background: #eaf4ed;
+    }
+    h1 {
+      max-width: 760px;
+      margin: 8px 0;
+      font-size: clamp(2.4rem, 7vw, 4rem);
+      line-height: 1.08;
+      letter-spacing: -.05em;
+    }
+    h2 { line-height: 1.2; }
+    .muted { color: #5c6d65; }
+    main { max-width: 900px; margin: 42px auto; padding: 0 22px; }
+    .card {
+      margin: 18px 0;
+      padding: 24px;
+      border: 1px solid #dce5de;
+      border-radius: 14px;
+      background: #fff;
+    }
+    label {
+      display: block;
+      margin: 16px 0 6px;
+      font-weight: 700;
+    }
+    textarea, input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #bccbc0;
+      border-radius: 8px;
+      color: #182b25;
+      background: #fff;
+      font: inherit;
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    textarea:focus, input:focus, button:focus-visible {
+      outline: 3px solid #a8d4b4;
+      outline-offset: 2px;
+    }
+    button {
+      margin: 14px 8px 0 0;
+      padding: 11px 15px;
+      border: 0;
+      border-radius: 8px;
+      background: #17654c;
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: #104b39; }
+    button.secondary {
+      border: 1px solid #bccbc0;
+      background: #fff;
+      color: #182b25;
+    }
+    button.secondary:hover { background: #f3f7f4; }
+    .answer {
+      padding: 15px;
+      border-left: 4px solid #17654c;
+      background: #f0f7f2;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .tag {
+      display: inline-block;
+      margin: 4px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: #eaf4ed;
+      color: #104b39;
+      font-size: .9rem;
+    }
+    a { color: #104b39; }
+    footer {
+      border-top: 1px solid #dce5de;
+      color: #5c6d65;
+      font-size: .9rem;
+    }
+    [hidden] { display: none !important; }
+    @media (max-width: 600px) {
+      .hero { padding-top: 38px; padding-bottom: 38px; }
+      .card { padding: 18px; }
+      button { margin-right: 4px; }
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #result, #result * { visibility: visible; }
+      #result {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        margin: 0;
+        border: 0;
+        box-shadow: none;
+      }
+      #result button { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -36,9 +133,12 @@
   </section>
 
   <main>
-    <section class="card">
-      <h2>Review a requirement</h2>
-      <p class="muted">This prototype works in your browser. It does not send your text to a Tender Decoder server. Avoid pasting confidential or personal information.</p>
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Review a requirement</h2>
+      <p class="muted">
+        This prototype works in your browser. It does not send your text to a Tender Decoder server.
+        Avoid pasting confidential or personal information.
+      </p>
 
       <label for="excerpt">Paste a tender excerpt</label>
       <textarea id="excerpt" placeholder="Paste one paragraph or question from the tender here."></textarea>
@@ -53,18 +153,22 @@
       <textarea id="unclear" placeholder="Write down anything you need to check with the buyer."></textarea>
 
       <button id="review" type="button">Build my review</button>
+      <button id="sample" class="secondary" type="button">Load sample</button>
       <button id="clear" class="secondary" type="button">Clear</button>
-      <p id="message" role="status"></p>
+      <p id="message" role="status" aria-live="polite"></p>
     </section>
 
-    <section id="result" class="card" hidden>
-      <h2>Your review note</h2>
+    <section id="result" class="card" aria-labelledby="result-title" hidden>
+      <h2 id="result-title">Your review note</h2>
+
       <h3>Wording you provided</h3>
       <p id="quoted" class="answer"></p>
 
       <h3>Terms spotted</h3>
       <div id="terms"></div>
-      <p id="no-terms" class="muted" hidden>No terms from this small keyword list were spotted. That does not mean the wording has no important requirements.</p>
+      <p id="no-terms" class="muted" hidden>
+        No terms from this small keyword list were spotted. That does not mean the wording has no important requirements.
+      </p>
 
       <h3>Your notes</h3>
       <p><strong>Evidence:</strong> <span id="out-evidence"></span></p>
@@ -78,20 +182,34 @@
         <li>Use the buyer’s stated clarification process if something important is unclear.</li>
       </ol>
 
-      <p class="muted">The keyword matches are not an interpretation, eligibility check, or compliance decision. Always verify against the full tender and official sources.</p>
-      <button class="secondary" type="button" onclick="window.print()">Print or save as PDF</button>
+      <p class="muted">
+        Keyword matches are not an interpretation, eligibility check or compliance decision.
+        Always verify against the full tender and official sources.
+      </p>
+
+      <button id="copy" type="button">Copy review</button>
+      <button id="print" class="secondary" type="button">Print or save as PDF</button>
     </section>
 
     <section class="card">
       <h2>Official source to start with</h2>
-      <p>For cyber-security requirements, check the wording and scope of the relevant official guidance alongside the specific tender.</p>
-      <p><a href="https://www.gov.uk/government/publications/ppn-014-cyber-essentials-scheme/ppn-014-cyber-essentials-scheme-html" target="_blank" rel="noopener noreferrer">Cabinet Office: PPN 014 — Cyber Essentials Scheme</a></p>
-      <p><a href="https://www.gov.uk/government/publications/smevcse-public-procurement-bid-pack/smevcse-bid-pack" target="_blank" rel="noopener noreferrer">Government: SME/VCSE Public Procurement Bid Pack</a></p>
+      <p>For cyber-security requirements, check relevant official guidance alongside the specific tender.</p>
+      <p>
+        <a href="https://www.gov.uk/government/publications/ppn-014-cyber-essentials-scheme/ppn-014-cyber-essentials-scheme-html" target="_blank" rel="noopener noreferrer">
+          Cabinet Office: PPN 014 — Cyber Essentials Scheme
+        </a>
+      </p>
+      <p>
+        <a href="https://www.gov.uk/government/publications/smevcse-public-procurement-bid-pack/smevcse-bid-pack" target="_blank" rel="noopener noreferrer">
+          Government: SME/VCSE Public Procurement Bid Pack
+        </a>
+      </p>
     </section>
   </main>
 
   <footer>
-    Tender Decoder is an independent information project, not affiliated with the UK Government. This prototype does not provide legal advice or certify compliance.
+    Tender Decoder is an independent information project, not affiliated with the UK Government.
+    This prototype does not provide legal advice or certify compliance.
   </footer>
 
   <script>
@@ -102,11 +220,23 @@
     const result = document.querySelector("#result");
     const message = document.querySelector("#message");
 
+    document.querySelector("#sample").addEventListener("click", () => {
+      excerpt.value =
+        "The supplier must hold Cyber Essentials certification before contract award and provide evidence on request.";
+      evidence.value = "Cyber Essentials certificate";
+      deadline.value = "Before contract award";
+      unclear.value =
+        "Does this apply to subcontractors, and what equivalent evidence, if any, is accepted?";
+      result.hidden = true;
+      message.textContent = "Sample loaded. Click “Build my review” to see the example.";
+      excerpt.focus();
+    });
+
     document.querySelector("#review").addEventListener("click", () => {
       const text = excerpt.value.trim();
 
       if (!text) {
-        message.textContent = "Please paste a tender excerpt first.";
+        message.textContent = "Please paste a tender excerpt first, or click “Load sample”.";
         excerpt.focus();
         return;
       }
@@ -135,7 +265,7 @@
       document.querySelector("#no-terms").hidden = found.length > 0;
       result.hidden = false;
       message.textContent = "Your review note is ready below.";
-      result.scrollIntoView({behavior: "smooth", block: "start"});
+      result.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
     document.querySelector("#clear").addEventListener("click", () => {
@@ -147,6 +277,48 @@
       message.textContent = "Form cleared.";
       excerpt.focus();
     });
+
+    document.querySelector("#copy").addEventListener("click", async () => {
+      const reviewText = [
+        "TENDER DECODER — REVIEW NOTE",
+        "",
+        "Wording provided:",
+        document.querySelector("#quoted").textContent,
+        "",
+        "Terms spotted:",
+        [...document.querySelectorAll("#terms .tag")].map(tag => tag.textContent).join(", ") || "None spotted",
+        "",
+        "Evidence: " + document.querySelector("#out-evidence").textContent,
+        "Timing: " + document.querySelector("#out-deadline").textContent,
+        "Needs clarification: " + document.querySelector("#out-unclear").textContent,
+        "",
+        "Next steps:",
+        "1. Check the full tender and any referenced schedules.",
+        "2. Confirm the evidence, scope and timing from the tender documents.",
+        "3. Use the buyer’s stated clarification process if something important is unclear.",
+        "",
+        "Keyword matches are not an interpretation, eligibility check or compliance decision."
+      ].join("\n");
+
+      try {
+        await navigator.clipboard.writeText(reviewText);
+        message.textContent = "Review copied. You can paste it into a document or email.";
+      } catch {
+        const temporary = document.createElement("textarea");
+        temporary.value = reviewText;
+        temporary.style.position = "fixed";
+        temporary.style.opacity = "0";
+        document.body.appendChild(temporary);
+        temporary.select();
+        const copied = document.execCommand("copy");
+        temporary.remove();
+        message.textContent = copied
+          ? "Review copied. You can paste it into a document or email."
+          : "Copy was blocked by the browser. Try “Print or save as PDF” instead.";
+      }
+    });
+
+    document.querySelector("#print").addEventListener("click", () => window.print());
   </script>
 </body>
 </html>
