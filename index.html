@@ -3,403 +3,583 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A practical worksheet and guide to help smaller suppliers review public-sector tender requirements.">
-  <title>Tender Decoder — Understand tender requirements</title>
+  <meta name="description" content="Short, practical cyber-security lessons that help people practise safer decisions in everyday situations.">
+  <title>SafeCircuit — Cyber confidence, one decision at a time</title>
   <style>
+    :root {
+      color-scheme: light;
+      --ink: #162c28;
+      --muted: #566b65;
+      --green: #17654c;
+      --green-dark: #104b39;
+      --mint: #eaf4ed;
+      --paper: #f5f7f3;
+      --line: #d8e3dc;
+      --white: #fff;
+      --amber-bg: #fff6df;
+      --amber-line: #b47b16;
+      --good-bg: #edf8f0;
+      --good-line: #29804d;
+      --bad-bg: #fff0ed;
+      --bad-line: #b84838;
+    }
+
     * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      color: #182b25;
-      background: #f5f7f3;
-      font: 17px/1.6 system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      font: 17px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-    header, footer {
-      padding: 18px max(22px, calc((100% - 940px) / 2));
-      background: #fff;
+
+    a { color: var(--green-dark); }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid #79b998;
+      outline-offset: 3px;
     }
-    header {
-      border-bottom: 1px solid #dce5de;
-      font-weight: 800;
+
+    .topbar {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--line);
+      background: var(--white);
     }
+
+    .topbar-inner, main, .footer-inner {
+      width: min(100% - 40px, 980px);
+      margin-inline: auto;
+    }
+
+    .brand {
+      color: var(--ink);
+      font-weight: 850;
+      letter-spacing: -.03em;
+      text-decoration: none;
+    }
+
     .hero {
-      padding: 48px max(22px, calc((100% - 940px) / 2));
-      background: #eaf4ed;
+      padding: clamp(44px, 8vw, 88px) 22px;
+      background: var(--mint);
     }
+
+    .hero-inner {
+      width: min(100%, 980px);
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--green-dark);
+      font-size: .82rem;
+      font-weight: 850;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
     h1 {
       max-width: 760px;
-      margin: 8px 0;
-      font-size: clamp(2.4rem, 7vw, 4rem);
-      line-height: 1.08;
-      letter-spacing: -.05em;
+      margin: 0;
+      font-size: clamp(2.6rem, 8vw, 5rem);
+      letter-spacing: -.065em;
+      line-height: 1.02;
     }
-    h2, h3 { line-height: 1.25; }
-    .muted { color: #5c6d65; }
-    main { max-width: 940px; margin: 42px auto; padding: 0 22px; }
-    .card {
-      margin: 18px 0;
-      padding: 24px;
-      border: 1px solid #dce5de;
-      border-radius: 14px;
-      background: #fff;
+
+    .hero-copy {
+      max-width: 670px;
+      margin: 20px 0 0;
+      color: #3e5950;
+      font-size: clamp(1.05rem, 2.5vw, 1.25rem);
     }
-    label {
-      display: block;
-      margin: 16px 0 6px;
-      font-weight: 700;
-    }
-    textarea, input {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #bccbc0;
+
+    .hero-link {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 11px 16px;
       border-radius: 8px;
-      color: #182b25;
-      background: #fff;
-      font: inherit;
-    }
-    textarea { min-height: 120px; resize: vertical; }
-    textarea:focus, input:focus, button:focus-visible, a:focus-visible {
-      outline: 3px solid #a8d4b4;
-      outline-offset: 2px;
-    }
-    button {
-      margin: 14px 8px 0 0;
-      padding: 11px 15px;
-      border: 0;
-      border-radius: 8px;
-      background: #17654c;
+      background: var(--green);
       color: #fff;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .hero-link:hover { background: var(--green-dark); }
+
+    main { padding: 36px 0 56px; }
+
+    .intro {
+      max-width: 740px;
+      margin: 0 0 28px;
+    }
+
+    .intro h2, .sources h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.55rem, 4vw, 2.1rem);
+      letter-spacing: -.035em;
+      line-height: 1.2;
+    }
+
+    .muted { color: var(--muted); }
+
+    .progress-card {
+      margin: 20px 0;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+    }
+
+    .progress-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 9px;
+      font-weight: 750;
+    }
+
+    progress {
+      display: block;
+      width: 100%;
+      height: 12px;
+      overflow: hidden;
+      border: 0;
+      border-radius: 99px;
+      background: #e7eee9;
+      accent-color: var(--green);
+    }
+
+    progress::-webkit-progress-bar {
+      border-radius: 99px;
+      background: #e7eee9;
+    }
+
+    progress::-webkit-progress-value {
+      border-radius: 99px;
+      background: var(--green);
+    }
+
+    progress::-moz-progress-bar {
+      border-radius: 99px;
+      background: var(--green);
+    }
+
+    .lesson {
+      margin: 18px 0;
+      padding: clamp(19px, 4vw, 28px);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--white);
+      box-shadow: 0 5px 18px rgb(24 48 37 / 4%);
+    }
+
+    .lesson-number {
+      margin: 0 0 5px;
+      color: var(--green);
+      font-size: .84rem;
+      font-weight: 850;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .lesson h3 {
+      margin: 0;
+      font-size: clamp(1.3rem, 4vw, 1.7rem);
+      letter-spacing: -.025em;
+      line-height: 1.2;
+    }
+
+    .scenario {
+      margin: 16px 0;
+      padding: 16px;
+      border-left: 4px solid var(--green);
+      border-radius: 0 8px 8px 0;
+      background: #f2f7f3;
+    }
+
+    .scenario p { margin: 0; }
+
+    .question {
+      margin: 18px 0 9px;
+      font-weight: 750;
+    }
+
+    .choices {
+      display: grid;
+      gap: 9px;
+    }
+
+    .choice {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #bdcdc2;
+      border-radius: 9px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .choice:hover:not(:disabled) {
+      border-color: var(--green);
+      background: #f5faf6;
+    }
+
+    .choice:disabled { cursor: default; opacity: 1; }
+    .choice.is-correct { border-color: var(--good-line); background: var(--good-bg); }
+    .choice.is-selected-wrong { border-color: var(--bad-line); background: var(--bad-bg); }
+
+    .feedback {
+      margin-top: 16px;
+      padding: 16px;
+      border-left: 4px solid var(--good-line);
+      border-radius: 0 8px 8px 0;
+      background: var(--good-bg);
+    }
+
+    .feedback.is-wrong {
+      border-left-color: var(--amber-line);
+      background: var(--amber-bg);
+    }
+
+    .feedback h4 { margin: 0 0 5px; }
+    .feedback p { margin: 6px 0; }
+    .feedback a { display: inline-block; margin-top: 5px; font-weight: 700; }
+
+    .bottom-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .reset-button {
+      padding: 9px 13px;
+      border: 1px solid #aebfb4;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
       font: inherit;
       font-weight: 700;
       cursor: pointer;
     }
-    button:hover { background: #104b39; }
-    button.secondary {
-      border: 1px solid #bccbc0;
-      background: #fff;
-      color: #182b25;
+
+    .reset-button:hover { background: #f0f5f1; }
+
+    .sources {
+      margin-top: 30px;
+      padding: clamp(20px, 4vw, 28px);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--white);
     }
-    button.secondary:hover { background: #f3f7f4; }
-    .answer {
-      padding: 15px;
-      border-left: 4px solid #17654c;
-      background: #f0f7f2;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-    }
-    .tag {
-      display: inline-block;
-      margin: 4px;
-      padding: 4px 10px;
-      border-radius: 20px;
-      background: #eaf4ed;
-      color: #104b39;
-      font-size: .9rem;
-    }
-    a { color: #104b39; }
-    .guide-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-    .guide-item {
-      padding: 16px;
-      border: 1px solid #dce5de;
-      border-radius: 10px;
-      background: #fbfcfa;
-    }
-    .guide-item h3 { margin: 0 0 7px; font-size: 1rem; }
-    .guide-item p { margin: 0; color: #4d6055; font-size: .95rem; }
+
+    .sources li { margin: 9px 0; }
+
     .notice {
+      margin-top: 20px;
       padding: 15px;
-      border-left: 4px solid #a47b16;
+      border-left: 4px solid var(--amber-line);
       border-radius: 0 8px 8px 0;
-      background: #fff8e7;
+      background: var(--amber-bg);
       color: #51451f;
     }
-    .source-list li { margin: 9px 0; }
+
     footer {
-      border-top: 1px solid #dce5de;
-      color: #5c6d65;
-      font-size: .9rem;
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+      background: var(--white);
+      color: var(--muted);
+      font-size: .92rem;
     }
+
+    .footer-inner p { margin: 5px 0; }
     [hidden] { display: none !important; }
-    @media (max-width: 650px) {
-      .hero { padding-top: 38px; padding-bottom: 38px; }
-      .card { padding: 18px; }
-      .guide-grid { grid-template-columns: 1fr; }
-      button { margin-right: 4px; }
-    }
-    @media print {
-      body * { visibility: hidden; }
-      #result, #result * { visibility: visible; }
-      #result {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        margin: 0;
-        border: 0;
-        box-shadow: none;
+
+    @media (max-width: 600px) {
+      .topbar-inner, main, .footer-inner {
+        width: min(100% - 28px, 980px);
       }
-      #result button { display: none; }
+
+      .hero { padding-inline: 18px; }
+      .progress-heading { font-size: .95rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-  <header>Tender Decoder</header>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#" aria-label="SafeCircuit home">SafeCircuit <span aria-hidden="true">●</span></a>
+    </div>
+  </header>
 
   <section class="hero">
-    <p><strong>FOR SMALLER SUPPLIERS</strong></p>
-    <h1>Make sense of tender requirements.</h1>
-    <p class="muted">Review one piece of tender wording, organise your notes, and decide what to check next.</p>
+    <div class="hero-inner">
+      <p class="eyebrow">Cyber learning for real life</p>
+      <h1>Cyber confidence, one decision at a time.</h1>
+      <p class="hero-copy">
+        Practise what to do in everyday online situations. No jargon, no score that says
+        you’re “secure”—just a short explanation and a useful next step.
+      </p>
+      <a class="hero-link" href="#practice">Try the three-minute practice</a>
+    </div>
   </section>
 
-  <main>
-    <section class="card" aria-labelledby="form-title">
-      <h2 id="form-title">Review a requirement</h2>
+  <main id="practice">
+    <section class="intro" aria-labelledby="practice-title">
+      <h2 id="practice-title">What would you do?</h2>
       <p class="muted">
-        This prototype works in your browser. Its code does not upload your pasted text to a Tender Decoder
-        backend or an AI service. Avoid pasting confidential or personal information.
+        Read each situation and choose the response you think is safest. It’s fine to get
+        one wrong—that’s what the explanation is for.
       </p>
-
-      <label for="excerpt">Paste a tender excerpt</label>
-      <textarea id="excerpt" placeholder="Paste one paragraph or question from the tender here."></textarea>
-
-      <label for="evidence">What evidence does it ask for?</label>
-      <input id="evidence" placeholder="For example: certificate, policy, written response, or not stated">
-
-      <label for="deadline">Is a deadline or timing mentioned?</label>
-      <input id="deadline" placeholder="For example: with the bid, before award, or not stated">
-
-      <label for="unclear">What would you like clarified?</label>
-      <textarea id="unclear" placeholder="Write down anything you need to check with the buyer."></textarea>
-
-      <button id="review" type="button">Build my review</button>
-      <button id="sample" class="secondary" type="button">Load sample</button>
-      <button id="clear" class="secondary" type="button">Clear</button>
-      <p id="message" role="status" aria-live="polite"></p>
     </section>
 
-    <section id="result" class="card" aria-labelledby="result-title" hidden>
-      <h2 id="result-title">Your review note</h2>
-
-      <h3>Wording you provided</h3>
-      <p id="quoted" class="answer"></p>
-
-      <h3>Terms spotted</h3>
-      <div id="terms"></div>
-      <p id="no-terms" class="muted" hidden>
-        No terms from this small keyword list were spotted. That does not mean the wording has no important requirements.
-      </p>
-
-      <h3>Your notes</h3>
-      <p><strong>Evidence:</strong> <span id="out-evidence"></span></p>
-      <p><strong>Timing:</strong> <span id="out-deadline"></span></p>
-      <p><strong>Needs clarification:</strong> <span id="out-unclear"></span></p>
-
-      <h3>Next steps</h3>
-      <ol>
-        <li>Check the full tender and any referenced schedules.</li>
-        <li>Confirm evidence, scope and timing from the tender documents.</li>
-        <li>Use the buyer’s stated clarification process if an important point is unclear.</li>
-      </ol>
-
-      <p class="muted">
-        Keyword matches are not an interpretation, eligibility check or compliance decision.
-        Always verify against the full tender and official sources.
-      </p>
-
-      <button id="copy" type="button">Copy review</button>
-      <button id="print" class="secondary" type="button">Print or save as PDF</button>
-    </section>
-
-    <section class="card" aria-labelledby="cyber-guide">
-      <p><strong>CYBER ESSENTIALS GUIDE</strong></p>
-      <h2 id="cyber-guide">What to check in your tender</h2>
-      <p class="muted">
-        Use this as a checklist—not as a decision about whether your organisation complies.
-        The tender and its contract documents set the requirements for your specific opportunity.
-      </p>
-
-      <div class="notice">
-        <strong>Important:</strong> Cyber Essentials is not automatically required for every public-sector contract.
-        Cabinet Office PPN 014 applies to specified organisations and certain contract risks; it says requirements
-        should be relevant and proportionate, not imposed as a blanket rule. Other public bodies may choose to use
-        its approach.
+    <section class="progress-card" aria-label="Practice progress">
+      <div class="progress-heading">
+        <span>Your practice</span>
+        <span id="progress-label">0 of 3 completed</span>
       </div>
-
-      <div class="guide-grid" style="margin-top:16px">
-        <article class="guide-item">
-          <h3>1. Find the exact requirement</h3>
-          <p>Check the tender notice, specification, security schedule and draft contract. Record the exact wording and section.</p>
-        </article>
-        <article class="guide-item">
-          <h3>2. Check what is in scope</h3>
-          <p>Look for what data, systems, services or parts of your organisation the requirement covers. Check whether it mentions subcontractors or other suppliers.</p>
-        </article>
-        <article class="guide-item">
-          <h3>3. Note the certification level</h3>
-          <p>See whether it names Cyber Essentials, Cyber Essentials Plus, or particular technical controls. The Plus level includes additional independent technical testing.</p>
-        </article>
-        <article class="guide-item">
-          <h3>4. Check evidence and timing</h3>
-          <p>Write down what evidence is requested and when it must be provided. Don’t assume the deadline—confirm it in the tender documents.</p>
-        </article>
-        <article class="guide-item">
-          <h3>5. Ask about unclear wording</h3>
-          <p>Use the tender’s official clarification process to ask about scope, accepted evidence or timing. Follow its instructions and deadline.</p>
-        </article>
-        <article class="guide-item">
-          <h3>6. Check whether equivalents are relevant</h3>
-          <p>PPN 014 says in-scope organisations must accept equivalent controls for applicable procurements. Check the tender wording and ask the buyer if you are unsure what evidence they will accept.</p>
-        </article>
-      </div>
-
-      <p class="notice" style="margin-top:16px">
-        <strong>Keep the limits in mind:</strong> Cyber Essentials is one form of cyber-security assurance.
-        It does not certify that a particular product or service is secure, and some contracts may need additional controls.
-        Don’t treat a certificate or keyword match as proof that every tender requirement is met.
-      </p>
+      <progress id="progress-bar" value="0" max="3">0 of 3</progress>
     </section>
 
-    <section class="card" aria-labelledby="sources-title">
-      <h2 id="sources-title">Official sources</h2>
-      <p class="muted">Read the source guidance and check whether it applies to your particular tender.</p>
-      <ul class="source-list">
+    <article class="lesson" data-lesson="payment">
+      <p class="lesson-number">Situation 1 · A payment change</p>
+      <h3>A supplier emails new bank details</h3>
+      <div class="scenario">
+        <p>
+          An email that appears to come from a regular supplier says their bank details
+          have changed and asks you to pay an invoice today.
+        </p>
+      </div>
+      <p class="question">What’s the safest next step?</p>
+      <div class="choices" role="group" aria-label="Choose what to do about changed supplier bank details">
+        <button class="choice" type="button" data-correct="false">
+          Reply to the email and ask them to confirm the new account.
+        </button>
+        <button class="choice" type="button" data-correct="true">
+          Verify the change using a phone number or contact method you already trust.
+        </button>
+        <button class="choice" type="button" data-correct="false">
+          Pay it because the email uses the supplier’s name and logo.
+        </button>
+      </div>
+      <div class="feedback" hidden aria-live="polite"></div>
+    </article>
+
+    <article class="lesson" data-lesson="login">
+      <p class="lesson-number">Situation 2 · An unexpected sign-in prompt</p>
+      <h3>Your phone asks you to approve a login</h3>
+      <div class="scenario">
+        <p>
+          A sign-in approval request appears, but you are not trying to log in to that
+          account.
+        </p>
+      </div>
+      <p class="question">What should you do?</p>
+      <div class="choices" role="group" aria-label="Choose what to do about an unexpected login approval">
+        <button class="choice" type="button" data-correct="false">
+          Approve it so the notification stops.
+        </button>
+        <button class="choice" type="button" data-correct="true">
+          Deny it. Then use the service’s official route to check your account and report it if needed.
+        </button>
+        <button class="choice" type="button" data-correct="false">
+          Ignore it and approve the next request if it appears again.
+        </button>
+      </div>
+      <div class="feedback" hidden aria-live="polite"></div>
+    </article>
+
+    <article class="lesson" data-lesson="password">
+      <p class="lesson-number">Situation 3 · A suspicious link</p>
+      <h3>You entered your password on a page that now seems fake</h3>
+      <div class="scenario">
+        <p>
+          You clicked a link in a message, entered your password, and then noticed
+          something about the page looked wrong.
+        </p>
+      </div>
+      <p class="question">What’s the most useful immediate response?</p>
+      <div class="choices" role="group" aria-label="Choose what to do after entering a password on a suspicious page">
+        <button class="choice" type="button" data-correct="false">
+          Wait to see whether anything unusual happens.
+        </button>
+        <button class="choice" type="button" data-correct="true">
+          Go to the service through its official app or typed address, change the password, and tell your IT support or service provider.
+        </button>
+        <button class="choice" type="button" data-correct="false">
+          Reply to the message and ask whether the page was genuine.
+        </button>
+      </div>
+      <div class="feedback" hidden aria-live="polite"></div>
+    </article>
+
+    <div class="bottom-row">
+      <p class="muted" id="completion-message" aria-live="polite">
+        Your progress stays in this page while you use it.
+      </p>
+      <button class="reset-button" id="reset" type="button">Start again</button>
+    </div>
+
+    <section class="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">Keep learning from official guidance</h2>
+      <p class="muted">
+        These practice situations are introductory examples, not a security assessment.
+        Use official advice for more detail.
+      </p>
+      <ul>
         <li>
-          <a href="https://www.gov.uk/government/publications/ppn-014-cyber-essentials-scheme/ppn-014-cyber-essentials-scheme-html" target="_blank" rel="noopener noreferrer">
-            Cabinet Office: PPN 014 — Cyber Essentials Scheme
-          </a>
-          <span class="muted"> — published February 2025.</span>
-        </li>
-        <li>
-          <a href="https://www.ncsc.gov.uk/cyberessentials/overview" target="_blank" rel="noopener noreferrer">
-            National Cyber Security Centre: Cyber Essentials overview
+          <a href="https://www.ncsc.gov.uk/collection/small-organisations-guide-to-cyber-security" target="_blank" rel="noopener noreferrer">
+            NCSC: Small organisations guide to cyber security
           </a>
         </li>
         <li>
-          <a href="https://www.gov.uk/government/publications/smevcse-public-procurement-bid-pack" target="_blank" rel="noopener noreferrer">
-            Government: SME/VCSE Public Procurement Bid Pack
+          <a href="https://www.ncsc.gov.uk/section/advice-guidance/small-medium-sized-organisations" target="_blank" rel="noopener noreferrer">
+            NCSC: Advice and guidance for small and medium-sized organisations
           </a>
-          <span class="muted"> — Home Office supplier guidance.</span>
+        </li>
+        <li>
+          <a href="https://www.gov.uk/government/collections/cyber-security-guidance-for-business" target="_blank" rel="noopener noreferrer">
+            GOV.UK: Cyber security guidance for business
+          </a>
         </li>
       </ul>
-      <p class="muted"><small>Guide checked against the linked official sources on 2 December 2026.</small></p>
+      <div class="notice">
+        <strong>Important:</strong> This is general cyber-awareness learning, not incident
+        response, technical advice, certification or a guarantee that an organisation is secure.
+        If you think an account or device is compromised, contact your organisation’s IT support
+        or the relevant service provider and follow official response guidance.
+      </div>
     </section>
   </main>
 
   <footer>
-    Tender Decoder is an independent information project, not affiliated with the UK Government.
-    This prototype does not provide legal advice, assess compliance, or certify suppliers.
+    <div class="footer-inner">
+      <p><strong>SafeCircuit</strong> is a provisional project name.</p>
+      <p>This independent prototype is not affiliated with or endorsed by the UK Government or NCSC.</p>
+    </div>
   </footer>
 
   <script>
-    const excerpt = document.querySelector("#excerpt");
-    const evidence = document.querySelector("#evidence");
-    const deadline = document.querySelector("#deadline");
-    const unclear = document.querySelector("#unclear");
-    const result = document.querySelector("#result");
-    const message = document.querySelector("#message");
+    const lessons = [...document.querySelectorAll(".lesson")];
+    const progressBar = document.querySelector("#progress-bar");
+    const progressLabel = document.querySelector("#progress-label");
+    const completionMessage = document.querySelector("#completion-message");
 
-    document.querySelector("#sample").addEventListener("click", () => {
-      excerpt.value =
-        "The supplier must hold Cyber Essentials certification before contract award and provide evidence on request.";
-      evidence.value = "Cyber Essentials certificate";
-      deadline.value = "Before contract award";
-      unclear.value =
-        "Does this apply to subcontractors, and what equivalent evidence, if any, is accepted?";
-      result.hidden = true;
-      message.textContent = "Sample loaded. Click “Build my review” to see the example.";
-      excerpt.focus();
+    const lessonContent = {
+      payment: {
+        rightTitle: "Good choice: verify it independently.",
+        wrongTitle: "A convincing-looking email is not enough.",
+        explanation:
+          "A reply could go back to the same compromised mailbox. Confirm an unexpected payment change through a contact method you already had on record—not details supplied in the new message.",
+        sourceLabel: "Read the NCSC small organisations guide"
+      },
+      login: {
+        rightTitle: "Good choice: deny a sign-in you did not start.",
+        wrongTitle: "Don’t approve a sign-in you didn’t request.",
+        explanation:
+          "An unexpected approval request may mean someone is trying to access the account. Deny it, then check the account using its official app or website. If the request repeats or you are concerned, contact your IT support or the service provider.",
+        sourceLabel: "Read the NCSC guidance for organisations"
+      },
+      password: {
+        rightTitle: "Good choice: act promptly through an official route.",
+        wrongTitle: "Don’t wait, and don’t use the suspicious message to follow up.",
+        explanation:
+          "Use the service’s official app or type its known address yourself. Change the exposed password and contact your IT support or provider. If you reused that password elsewhere, change it on those accounts too.",
+        sourceLabel: "Read the NCSC small organisations guide"
+      }
+    };
+
+    function updateProgress() {
+      const completed = lessons.filter(lesson => lesson.dataset.done === "true").length;
+      progressBar.value = completed;
+      progressLabel.textContent = `${completed} of ${lessons.length} completed`;
+
+      if (completed === lessons.length) {
+        completionMessage.textContent =
+          "All three situations complete. Keep learning with the official guidance below.";
+      } else if (completed > 0) {
+        completionMessage.textContent =
+          "Nice work—choose another situation, or start again whenever you like.";
+      } else {
+        completionMessage.textContent =
+          "Your progress stays in this page while you use it.";
+      }
+    }
+
+    lessons.forEach(lesson => {
+      lesson.dataset.done = "false";
+
+      const feedback = lesson.querySelector(".feedback");
+      const buttons = [...lesson.querySelectorAll(".choice")];
+
+      buttons.forEach(button => {
+        button.addEventListener("click", () => {
+          if (lesson.dataset.done === "true") return;
+
+          const correct = button.dataset.correct === "true";
+          const content = lessonContent[lesson.dataset.lesson];
+
+          lesson.dataset.done = "true";
+          buttons.forEach(choice => {
+            choice.disabled = true;
+            if (choice.dataset.correct === "true") {
+              choice.classList.add("is-correct");
+            }
+          });
+
+          if (!correct) button.classList.add("is-selected-wrong");
+
+          feedback.classList.toggle("is-wrong", !correct);
+          feedback.replaceChildren();
+
+          const title = document.createElement("h4");
+          title.textContent = correct ? content.rightTitle : content.wrongTitle;
+
+          const explanation = document.createElement("p");
+          explanation.textContent = content.explanation;
+
+          const source = document.createElement("a");
+          source.href = "https://www.ncsc.gov.uk/collection/small-organisations-guide-to-cyber-security";
+          source.target = "_blank";
+          source.rel = "noopener noreferrer";
+          source.textContent = content.sourceLabel;
+
+          feedback.append(title, explanation, source);
+          feedback.hidden = false;
+          updateProgress();
+        });
+      });
     });
 
-    document.querySelector("#review").addEventListener("click", () => {
-      const text = excerpt.value.trim();
+    document.querySelector("#reset").addEventListener("click", () => {
+      lessons.forEach(lesson => {
+        lesson.dataset.done = "false";
+        lesson.querySelector(".feedback").hidden = true;
+        lesson.querySelector(".feedback").replaceChildren();
 
-      if (!text) {
-        message.textContent = "Please paste a tender excerpt first, or click “Load sample”.";
-        excerpt.focus();
-        return;
-      }
-
-      document.querySelector("#quoted").textContent = text;
-      document.querySelector("#out-evidence").textContent = evidence.value.trim() || "Not recorded";
-      document.querySelector("#out-deadline").textContent = deadline.value.trim() || "Not recorded";
-      document.querySelector("#out-unclear").textContent = unclear.value.trim() || "Not recorded";
-
-      const keywords = [
-        "Cyber Essentials", "Cyber Essentials Plus", "ISO 27001",
-        "security", "certification", "evidence", "insurance",
-        "deadline", "personal data", "GDPR"
-      ];
-      const found = keywords.filter(word => text.toLowerCase().includes(word.toLowerCase()));
-      const terms = document.querySelector("#terms");
-      terms.replaceChildren();
-
-      found.forEach(word => {
-        const tag = document.createElement("span");
-        tag.className = "tag";
-        tag.textContent = word;
-        terms.appendChild(tag);
+        lesson.querySelectorAll(".choice").forEach(button => {
+          button.disabled = false;
+          button.classList.remove("is-correct", "is-selected-wrong");
+        });
       });
 
-      document.querySelector("#no-terms").hidden = found.length > 0;
-      result.hidden = false;
-      message.textContent = "Your review note is ready below.";
-      result.scrollIntoView({ behavior: "smooth", block: "start" });
+      updateProgress();
+      document.querySelector("#practice-title").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
     });
 
-    document.querySelector("#clear").addEventListener("click", () => {
-      excerpt.value = "";
-      evidence.value = "";
-      deadline.value = "";
-      unclear.value = "";
-      result.hidden = true;
-      message.textContent = "Form cleared.";
-      excerpt.focus();
-    });
-
-    document.querySelector("#copy").addEventListener("click", async () => {
-      const reviewText = [
-        "TENDER DECODER — REVIEW NOTE",
-        "",
-        "Wording provided:",
-        document.querySelector("#quoted").textContent,
-        "",
-        "Terms spotted:",
-        [...document.querySelectorAll("#terms .tag")].map(tag => tag.textContent).join(", ") || "None spotted",
-        "",
-        "Evidence: " + document.querySelector("#out-evidence").textContent,
-        "Timing: " + document.querySelector("#out-deadline").textContent,
-        "Needs clarification: " + document.querySelector("#out-unclear").textContent,
-        "",
-        "Next steps:",
-        "1. Check the full tender and any referenced schedules.",
-        "2. Confirm evidence, scope and timing from the tender documents.",
-        "3. Use the buyer’s stated clarification process if an important point is unclear.",
-        "",
-        "Keyword matches are not an interpretation, eligibility check or compliance decision."
-      ].join("\n");
-
-      try {
-        await navigator.clipboard.writeText(reviewText);
-        message.textContent = "Review copied. You can paste it into a document or email.";
-      } catch {
-        const temporary = document.createElement("textarea");
-        temporary.value = reviewText;
-        temporary.style.position = "fixed";
-        temporary.style.opacity = "0";
-        document.body.appendChild(temporary);
-        temporary.select();
-        const copied = document.execCommand("copy");
-        temporary.remove();
-        message.textContent = copied
-          ? "Review copied. You can paste it into a document or email."
-          : "Copy was blocked by the browser. Try “Print or save as PDF” instead.";
-      }
-    });
-
-    document.querySelector("#print").addEventListener("click", () => window.print());
+    updateProgress();
   </script>
 </body>
 </html>
