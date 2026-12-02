@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A practical worksheet to help smaller suppliers organise notes about public-sector tender requirements.">
-  <title>Tender Decoder — Review a requirement</title>
+  <meta name="description" content="A practical worksheet and guide to help smaller suppliers review public-sector tender requirements.">
+  <title>Tender Decoder — Understand tender requirements</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -14,7 +14,7 @@
       font: 17px/1.6 system-ui, sans-serif;
     }
     header, footer {
-      padding: 18px max(22px, calc((100% - 900px) / 2));
+      padding: 18px max(22px, calc((100% - 940px) / 2));
       background: #fff;
     }
     header {
@@ -22,7 +22,7 @@
       font-weight: 800;
     }
     .hero {
-      padding: 48px max(22px, calc((100% - 900px) / 2));
+      padding: 48px max(22px, calc((100% - 940px) / 2));
       background: #eaf4ed;
     }
     h1 {
@@ -32,9 +32,9 @@
       line-height: 1.08;
       letter-spacing: -.05em;
     }
-    h2 { line-height: 1.2; }
+    h2, h3 { line-height: 1.25; }
     .muted { color: #5c6d65; }
-    main { max-width: 900px; margin: 42px auto; padding: 0 22px; }
+    main { max-width: 940px; margin: 42px auto; padding: 0 22px; }
     .card {
       margin: 18px 0;
       padding: 24px;
@@ -57,7 +57,7 @@
       font: inherit;
     }
     textarea { min-height: 120px; resize: vertical; }
-    textarea:focus, input:focus, button:focus-visible {
+    textarea:focus, input:focus, button:focus-visible, a:focus-visible {
       outline: 3px solid #a8d4b4;
       outline-offset: 2px;
     }
@@ -96,15 +96,37 @@
       font-size: .9rem;
     }
     a { color: #104b39; }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .guide-item {
+      padding: 16px;
+      border: 1px solid #dce5de;
+      border-radius: 10px;
+      background: #fbfcfa;
+    }
+    .guide-item h3 { margin: 0 0 7px; font-size: 1rem; }
+    .guide-item p { margin: 0; color: #4d6055; font-size: .95rem; }
+    .notice {
+      padding: 15px;
+      border-left: 4px solid #a47b16;
+      border-radius: 0 8px 8px 0;
+      background: #fff8e7;
+      color: #51451f;
+    }
+    .source-list li { margin: 9px 0; }
     footer {
       border-top: 1px solid #dce5de;
       color: #5c6d65;
       font-size: .9rem;
     }
     [hidden] { display: none !important; }
-    @media (max-width: 600px) {
+    @media (max-width: 650px) {
       .hero { padding-top: 38px; padding-bottom: 38px; }
       .card { padding: 18px; }
+      .guide-grid { grid-template-columns: 1fr; }
       button { margin-right: 4px; }
     }
     @media print {
@@ -136,8 +158,8 @@
     <section class="card" aria-labelledby="form-title">
       <h2 id="form-title">Review a requirement</h2>
       <p class="muted">
-        This prototype works in your browser. It does not send your text to a Tender Decoder server.
-        Avoid pasting confidential or personal information.
+        This prototype works in your browser. Its code does not upload your pasted text to a Tender Decoder
+        backend or an AI service. Avoid pasting confidential or personal information.
       </p>
 
       <label for="excerpt">Paste a tender excerpt</label>
@@ -178,8 +200,8 @@
       <h3>Next steps</h3>
       <ol>
         <li>Check the full tender and any referenced schedules.</li>
-        <li>Confirm the evidence, scope and timing from the tender documents.</li>
-        <li>Use the buyer’s stated clarification process if something important is unclear.</li>
+        <li>Confirm evidence, scope and timing from the tender documents.</li>
+        <li>Use the buyer’s stated clarification process if an important point is unclear.</li>
       </ol>
 
       <p class="muted">
@@ -191,25 +213,84 @@
       <button id="print" class="secondary" type="button">Print or save as PDF</button>
     </section>
 
-    <section class="card">
-      <h2>Official source to start with</h2>
-      <p>For cyber-security requirements, check relevant official guidance alongside the specific tender.</p>
-      <p>
-        <a href="https://www.gov.uk/government/publications/ppn-014-cyber-essentials-scheme/ppn-014-cyber-essentials-scheme-html" target="_blank" rel="noopener noreferrer">
-          Cabinet Office: PPN 014 — Cyber Essentials Scheme
-        </a>
+    <section class="card" aria-labelledby="cyber-guide">
+      <p><strong>CYBER ESSENTIALS GUIDE</strong></p>
+      <h2 id="cyber-guide">What to check in your tender</h2>
+      <p class="muted">
+        Use this as a checklist—not as a decision about whether your organisation complies.
+        The tender and its contract documents set the requirements for your specific opportunity.
       </p>
-      <p>
-        <a href="https://www.gov.uk/government/publications/smevcse-public-procurement-bid-pack/smevcse-bid-pack" target="_blank" rel="noopener noreferrer">
-          Government: SME/VCSE Public Procurement Bid Pack
-        </a>
+
+      <div class="notice">
+        <strong>Important:</strong> Cyber Essentials is not automatically required for every public-sector contract.
+        Cabinet Office PPN 014 applies to specified organisations and certain contract risks; it says requirements
+        should be relevant and proportionate, not imposed as a blanket rule. Other public bodies may choose to use
+        its approach.
+      </div>
+
+      <div class="guide-grid" style="margin-top:16px">
+        <article class="guide-item">
+          <h3>1. Find the exact requirement</h3>
+          <p>Check the tender notice, specification, security schedule and draft contract. Record the exact wording and section.</p>
+        </article>
+        <article class="guide-item">
+          <h3>2. Check what is in scope</h3>
+          <p>Look for what data, systems, services or parts of your organisation the requirement covers. Check whether it mentions subcontractors or other suppliers.</p>
+        </article>
+        <article class="guide-item">
+          <h3>3. Note the certification level</h3>
+          <p>See whether it names Cyber Essentials, Cyber Essentials Plus, or particular technical controls. The Plus level includes additional independent technical testing.</p>
+        </article>
+        <article class="guide-item">
+          <h3>4. Check evidence and timing</h3>
+          <p>Write down what evidence is requested and when it must be provided. Don’t assume the deadline—confirm it in the tender documents.</p>
+        </article>
+        <article class="guide-item">
+          <h3>5. Ask about unclear wording</h3>
+          <p>Use the tender’s official clarification process to ask about scope, accepted evidence or timing. Follow its instructions and deadline.</p>
+        </article>
+        <article class="guide-item">
+          <h3>6. Check whether equivalents are relevant</h3>
+          <p>PPN 014 says in-scope organisations must accept equivalent controls for applicable procurements. Check the tender wording and ask the buyer if you are unsure what evidence they will accept.</p>
+        </article>
+      </div>
+
+      <p class="notice" style="margin-top:16px">
+        <strong>Keep the limits in mind:</strong> Cyber Essentials is one form of cyber-security assurance.
+        It does not certify that a particular product or service is secure, and some contracts may need additional controls.
+        Don’t treat a certificate or keyword match as proof that every tender requirement is met.
       </p>
+    </section>
+
+    <section class="card" aria-labelledby="sources-title">
+      <h2 id="sources-title">Official sources</h2>
+      <p class="muted">Read the source guidance and check whether it applies to your particular tender.</p>
+      <ul class="source-list">
+        <li>
+          <a href="https://www.gov.uk/government/publications/ppn-014-cyber-essentials-scheme/ppn-014-cyber-essentials-scheme-html" target="_blank" rel="noopener noreferrer">
+            Cabinet Office: PPN 014 — Cyber Essentials Scheme
+          </a>
+          <span class="muted"> — published February 2025.</span>
+        </li>
+        <li>
+          <a href="https://www.ncsc.gov.uk/cyberessentials/overview" target="_blank" rel="noopener noreferrer">
+            National Cyber Security Centre: Cyber Essentials overview
+          </a>
+        </li>
+        <li>
+          <a href="https://www.gov.uk/government/publications/smevcse-public-procurement-bid-pack" target="_blank" rel="noopener noreferrer">
+            Government: SME/VCSE Public Procurement Bid Pack
+          </a>
+          <span class="muted"> — Home Office supplier guidance.</span>
+        </li>
+      </ul>
+      <p class="muted"><small>Guide checked against the linked official sources on 2 December 2026.</small></p>
     </section>
   </main>
 
   <footer>
     Tender Decoder is an independent information project, not affiliated with the UK Government.
-    This prototype does not provide legal advice or certify compliance.
+    This prototype does not provide legal advice, assess compliance, or certify suppliers.
   </footer>
 
   <script>
@@ -294,8 +375,8 @@
         "",
         "Next steps:",
         "1. Check the full tender and any referenced schedules.",
-        "2. Confirm the evidence, scope and timing from the tender documents.",
-        "3. Use the buyer’s stated clarification process if something important is unclear.",
+        "2. Confirm evidence, scope and timing from the tender documents.",
+        "3. Use the buyer’s stated clarification process if an important point is unclear.",
         "",
         "Keyword matches are not an interpretation, eligibility check or compliance decision."
       ].join("\n");
