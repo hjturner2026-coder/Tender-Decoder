@@ -386,14 +386,127 @@
       color: var(--muted);
       font-size: .92rem;
     }
- </style>
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgb(255 255 255 / 94%);
+      backdrop-filter: blur(12px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .site-nav a {
+      padding: 8px 11px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: .92rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .site-nav a:hover {
+      background: var(--mint);
+      color: var(--green-dark);
+    }
+
+    .hero {
+      background:
+        radial-gradient(ellipse at 85% 10%, #fff 0, transparent 38%),
+        var(--mint);
+    }
+
+    .hero-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 720px;
+      margin-top: 30px;
+    }
+
+    .hero-link {
+      display: flex;
+      min-height: 92px;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      margin-top: 0;
+      padding: 16px 19px;
+      border: 1px solid var(--green);
+      border-radius: 12px;
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      transition: transform .18s ease, background .18s ease;
+    }
+
+    .hero-link:hover {
+      transform: translateY(-2px);
+      background: var(--green-dark);
+    }
+
+    .hero-link span {
+      font-weight: 800;
+    }
+
+    .hero-link small {
+      color: inherit;
+      font-size: .9rem;
+      opacity: .88;
+    }
+
+    .hero-link-secondary {
+      background: rgb(255 255 255 / 78%);
+      color: var(--green-dark);
+    }
+
+    .hero-link-secondary:hover {
+      background: #fff;
+    }
+
+    #help-now,
+    #practice {
+      scroll-margin-top: 88px;
+    }
+
+    @media (max-width: 600px) {
+      .site-nav { gap: 2px; }
+      .site-nav a { padding: 7px 8px; font-size: .86rem; }
+      .hero-actions { grid-template-columns: 1fr; }
+      .hero-link { min-height: 76px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-link { transition: none; }
+      .hero-link:hover { transform: none; }
+    }
+
+  </style>
 </head>
 <body>
-  <header class="topbar">
+   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#" aria-label="Clarivum home">Clarivum <span aria-hidden="true">●</span></a>
+      <a class="brand" href="#" aria-label="Clarivum home">
+        Clarivum <span aria-hidden="true">●</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#help-now">Get help</a>
+        <a href="#practice">Practise</a>
+      </nav>
     </div>
   </header>
+
 
   <section class="hero">
     <div class="hero-inner">
@@ -403,15 +516,22 @@
         Practise what to do in everyday online situations. No jargon, no score that says
         you’re “secure”—just a short explanation and a useful next step.
       </p>
-           <div class="hero-actions">
-        <a class="hero-link" href="#practice">Try the three-minute practice</a>
-        <a class="hero-link hero-link-secondary" href="#help-now">Need help now?</a>
+                <div class="hero-actions">
+        <a class="hero-link" href="#help-now">
+          <span>I need help now</span>
+          <small>Find practical next steps</small>
+        </a>
+        <a class="hero-link hero-link-secondary" href="#practice">
+          <span>I want to learn</span>
+          <small>Practise realistic situations</small>
+        </a>
       </div>
+
 
     </div>
   </section>
 
-  <main id="practice">
+    <main>
         <section class="help-now" id="help-now" aria-labelledby="help-now-title">
       <p class="eyebrow">Practical support</p>
       <h2 id="help-now-title">Need help with something suspicious?</h2>
@@ -475,71 +595,8 @@
         and reporting routes can change; follow the linked authorities’ latest instructions.
       </p>
     </section>
-    <section class="help-now" id="help-now" aria-labelledby="help-now-title">
-      <p class="eyebrow">Practical support</p>
-      <h2 id="help-now-title">Need help with something suspicious?</h2>
-      <p class="help-now-intro">
-        Choose the situation that fits. If this involves a work account or device,
-        tell your organisation’s IT support as soon as you can. Never enter a
-        password, sign-in code or bank details on Clarivum.
-      </p>
-
-      <details class="help-route">
-        <summary>I received a suspicious email or text</summary>
-        <div class="help-route-content">
-          <ul>
-            <li>Don’t click links, open attachments or reply if you’re unsure the message is genuine.</li>
-            <li>In the UK, forward suspicious emails to
-              <a href="mailto:report@phishing.gov.uk">report@phishing.gov.uk</a>.
-            </li>
-            <li>Forward suspicious texts to <strong>7726</strong>.</li>
-            <li>If it reached a work account, report it to your IT support too.</li>
-          </ul>
-          <a href="https://www.ncsc.gov.uk/collection/phishing-scams"
-             target="_blank" rel="noopener noreferrer">
-            Read NCSC phishing guidance
-          </a>
-        </div>
-      </details>
-
-      <details class="help-route">
-        <summary>I entered a password or shared account details</summary>
-        <div class="help-route-content">
-          <ul>
-            <li>Open the service’s official app or type its known website address yourself. Don’t return through the suspicious message.</li>
-            <li>Change the exposed password. If you reused it elsewhere, change it on those accounts too.</li>
-            <li>If it was a work account or device, contact your IT support promptly.</li>
-            <li>If you shared banking or card details, contact your bank immediately using a contact route you already trust.</li>
-          </ul>
-          <a href="https://www.ncsc.gov.uk/collection/phishing-scams/what-to-do"
-             target="_blank" rel="noopener noreferrer">
-            Read NCSC advice if you shared information
-          </a>
-        </div>
-      </details>
-
-      <details class="help-route">
-        <summary>I sent money or think my organisation paid a scammer</summary>
-        <div class="help-route-content">
-          <ul>
-            <li>Contact your bank immediately using its official app, website or a number you already trust.</li>
-            <li>If this was a workplace payment, tell your organisation’s IT and finance leads promptly.</li>
-            <li>Use official guidance to find the right reporting route for where you live.</li>
-          </ul>
-          <a href="https://www.gov.uk/report-suspicious-emails-websites-phishing"
-             target="_blank" rel="noopener noreferrer">
-            Find official UK fraud-reporting guidance
-          </a>
-        </div>
-      </details>
-
-      <p class="help-boundary">
-        Clarivum provides general guidance, not incident-response services.
-        Follow the linked authorities’ latest instructions.
-      </p>
-    </section>
-
-    <section class="intro" aria-labelledby="practice-title">
+  
+        <section class="intro" id="practice" aria-labelledby="practice-title">
       <h2 id="practice-title">What would you do?</h2>
       <p class="muted">
         Read each situation and choose the response you think is safest. It’s fine to get
