@@ -312,7 +312,60 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: .01ms !important; }
     }
-  </style>
+     .help-now {
+      margin: 0 0 28px;
+      padding: clamp(20px, 4vw, 30px);
+      border: 1px solid #b9d9c6;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #eaf4ed, #fff);
+    }
+
+    .help-now h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.55rem, 4vw, 2.1rem);
+      letter-spacing: -.035em;
+      line-height: 1.2;
+    }
+
+    .help-now-intro {
+      max-width: 700px;
+      margin: 0 0 18px;
+      color: var(--muted);
+    }
+
+    .help-route {
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--white);
+    }
+
+    .help-route summary {
+      padding: 14px 16px;
+      color: var(--ink);
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .help-route summary:hover {
+      color: var(--green-dark);
+      background: #f5faf6;
+      border-radius: 10px;
+    }
+
+    .help-route-content {
+      padding: 0 16px 15px;
+    }
+
+    .help-route-content p { margin: 8px 0; }
+    .help-route-content li { margin: 7px 0; }
+
+    .help-boundary {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+ </style>
 </head>
 <body>
   <header class="topbar">
@@ -334,6 +387,70 @@
   </section>
 
   <main id="practice">
+        <section class="help-now" id="help-now" aria-labelledby="help-now-title">
+      <p class="eyebrow">Practical support</p>
+      <h2 id="help-now-title">Need help with something suspicious?</h2>
+      <p class="help-now-intro">
+        Start with the situation that fits. If this involves a work account or device,
+        tell your organisation’s IT support as soon as you can. Never enter a password,
+        sign-in code or bank details on Clarivum.
+      </p>
+
+      <details class="help-route">
+        <summary>I received a suspicious email or text</summary>
+        <div class="help-route-content">
+          <ul>
+            <li>Don’t click links, open attachments or reply if you’re unsure it’s genuine.</li>
+            <li>For a suspicious email in the UK, forward it to
+              <a href="mailto:report@phishing.gov.uk">report@phishing.gov.uk</a>.
+            </li>
+            <li>You can forward a suspicious text to <strong>7726</strong>.</li>
+            <li>If it reached a work account, report it to your IT support too.</li>
+          </ul>
+          <a href="https://www.ncsc.gov.uk/collection/phishing-scams"
+             target="_blank" rel="noopener noreferrer">
+            Read NCSC phishing guidance
+          </a>
+        </div>
+      </details>
+
+      <details class="help-route">
+        <summary>I entered a password or shared account details</summary>
+        <div class="help-route-content">
+          <ul>
+            <li>Use the service’s official app or type its known website address yourself—don’t return through the suspicious message.</li>
+            <li>Change the exposed password. If you reused it elsewhere, change it on those accounts too.</li>
+            <li>If it was a work account or device, contact your IT support promptly.</li>
+            <li>If you shared banking or card details, contact your bank immediately using a number or contact route you already trust.</li>
+          </ul>
+          <a href="https://www.ncsc.gov.uk/collection/phishing-scams/what-to-do"
+             target="_blank" rel="noopener noreferrer">
+            Read NCSC advice if you shared information
+          </a>
+        </div>
+      </details>
+
+      <details class="help-route">
+        <summary>I sent money or think my organisation paid a scammer</summary>
+        <div class="help-route-content">
+          <ul>
+            <li>Contact your bank immediately using its official app, website or a number you already trust.</li>
+            <li>If this was a workplace payment, tell your organisation’s IT and finance leads promptly.</li>
+            <li>In England, Wales or Northern Ireland, follow the current
+              <a href="https://www.gov.uk/report-suspicious-emails-websites-phishing/report-internet-scams-and-phishing"
+                 target="_blank" rel="noopener noreferrer">GOV.UK fraud-reporting guidance</a>.
+              In Scotland, contact Police Scotland.
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <p class="help-boundary">
+        Clarivum provides general guidance, not incident-response services. Official advice
+        and reporting routes can change; follow the linked authorities’ latest instructions.
+      </p>
+    </section>
+
     <section class="intro" aria-labelledby="practice-title">
       <h2 id="practice-title">What would you do?</h2>
       <p class="muted">
