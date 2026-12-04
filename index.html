@@ -105,6 +105,27 @@
     }
 
     .hero-link:hover { background: var(--green-dark); }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .hero-actions .hero-link {
+      margin-top: 0;
+    }
+
+    .hero-link-secondary {
+      border: 1px solid var(--green);
+      background: transparent;
+      color: var(--green-dark);
+    }
+
+    .hero-link-secondary:hover {
+      background: #dcece1;
+    }
 
     main { padding: 36px 0 56px; }
 
@@ -382,7 +403,11 @@
         Practise what to do in everyday online situations. No jargon, no score that says
         you’re “secure”—just a short explanation and a useful next step.
       </p>
-      <a class="hero-link" href="#practice">Try the three-minute practice</a>
+           <div class="hero-actions">
+        <a class="hero-link" href="#practice">Try the three-minute practice</a>
+        <a class="hero-link hero-link-secondary" href="#help-now">Need help now?</a>
+      </div>
+
     </div>
   </section>
 
